@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-mongoose.Schema(
+const userSchema = mongoose.Schema(
   {
     name: {
       type: String,
