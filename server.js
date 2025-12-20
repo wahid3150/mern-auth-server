@@ -2,10 +2,15 @@ const express = require("express");
 const app = express();
 const dotenv = require("dotenv");
 const connect = require("./config/db");
+const userRoute = require("./routes/userRoute");
 
 dotenv.config();
 connect();
 
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use("/auth", userRoute);
 app.get("/", function (req, res) {
   res.send("Hey from server");
 });
