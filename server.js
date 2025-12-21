@@ -3,10 +3,12 @@ const app = express();
 const dotenv = require("dotenv");
 const connect = require("./config/db");
 const userRoute = require("./routes/userRoute");
+const cookieParser = require("cookie-parser");
 
 dotenv.config();
 connect();
 
+app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
