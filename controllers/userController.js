@@ -101,3 +101,9 @@ exports.logoutUser = async (req, res) => {
     message: "User logged out successfully",
   });
 };
+
+exports.profile = async (req, res) => {
+  res.status(200).json({
+    user: req.user,
+  });
+};
