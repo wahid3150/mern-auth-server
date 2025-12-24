@@ -34,7 +34,7 @@ exports.registerUser = async (req, res) => {
 
     res.cookie("token", genToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV == "production",
+      secure: process.env.NODE_ENV === "production",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
@@ -57,9 +57,9 @@ exports.loginUser = async (req, res) => {
       });
     }
 
-    let user = await User.findOne({ email });
+    let user = await User.findOne({ email }).select("+password");
     if (!user) {
-      return res.status({
+      return res.status(404).json({
         message: "User not found",
       });
     }
@@ -77,7 +77,7 @@ exports.loginUser = async (req, res) => {
 
     res.cookie("token", genToken, {
       httpOnly: true,
-      secure: (process.env.NODE_ENV = "production"),
+      secure: process.env.NODE_ENV === "production",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
