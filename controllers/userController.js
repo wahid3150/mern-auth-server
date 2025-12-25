@@ -82,8 +82,7 @@ exports.loginUser = async (req, res) => {
     });
 
     res.status(200).json({
-      message: "User logged in successfully",
-      user: user,
+      message: "login successful",
     });
   } catch (error) {
     console.error(error);
@@ -98,7 +97,7 @@ exports.logoutUser = async (req, res) => {
   });
 
   res.status(200).json({
-    message: "User logged out successfully",
+    message: "User logged out successful",
   });
 };
 
